@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="980" viewBox="0 0 1100 980">
+  <defs>
+    <style>
+      .title { font: 700 30px 'Microsoft YaHei', sans-serif; fill: #16324f; }
+      .step { font: 600 21px 'Microsoft YaHei', sans-serif; fill: #16324f; }
+      .small { font: 17px 'Microsoft YaHei', sans-serif; fill: #1f2937; }
+      .box { stroke-width: 3; rx: 18; ry: 18; }
+      .arrow { stroke: #2563eb; stroke-width: 4; fill: none; marker-end: url(#m); }
+    </style>
+    <marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="980" fill="#f8fafc"/>
+  <text x="550" y="52" text-anchor="middle" class="title">图4-2 论文检测主流程图</text>
+
+  <rect x="380" y="100" width="340" height="72" class="box" fill="#dbeafe" stroke="#60a5fa"/>
+  <text x="550" y="143" text-anchor="middle" class="step">用户上传论文并创建任务</text>
+
+  <rect x="380" y="220" width="340" height="72" class="box" fill="#dcfce7" stroke="#34d399"/>
+  <text x="550" y="263" text-anchor="middle" class="step">后端写入任务表并置为 queued</text>
+
+  <rect x="380" y="340" width="340" height="72" class="box" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="550" y="383" text-anchor="middle" class="step">后台线程调用 C# 检测引擎</text>
+
+  <rect x="380" y="460" width="340" height="72" class="box" fill="#fee2e2" stroke="#f87171"/>
+  <text x="550" y="503" text-anchor="middle" class="step">生成原始检测输出与错误信息</text>
+
+  <rect x="380" y="580" width="340" height="72" class="box" fill="#ede9fe" stroke="#8b5cf6"/>
+  <text x="550" y="623" text-anchor="middle" class="step">后端解析为结构化 JSON 结果</text>
+
+  <polygon points="550,730 690,800 550,870 410,800" fill="#e0f2fe" stroke="#0891b2" stroke-width="3"/>
+  <text x="550" y="793" text-anchor="middle" class="step">是否启用 AI 复核</text>
+
+  <rect x="120" y="770" width="220" height="72" class="box" fill="#d1fae5" stroke="#10b981"/>
+  <text x="230" y="813" text-anchor="middle" class="step">直接保存检测结果</text>
+
+  <rect x="760" y="740" width="220" height="132" class="box" fill="#fde68a" stroke="#d97706"/>
+  <text x="870" y="785" text-anchor="middle" class="step">调用 DeepSeek</text>
+  <text x="870" y="820" text-anchor="middle" class="small">复核标点类高歧义问题</text>
+
+  <rect x="380" y="900" width="340" height="52" class="box" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="550" y="933" text-anchor="middle" class="step">前端轮询任务状态并展示结果</text>
+
+  <path d="M550 172 L550 220" class="arrow"/>
+  <path d="M550 292 L550 340" class="arrow"/>
+  <path d="M550 412 L550 460" class="arrow"/>
+  <path d="M550 532 L550 580" class="arrow"/>
+  <path d="M550 652 L550 730" class="arrow"/>
+  <path d="M410 800 L340 800" class="arrow"/>
+  <path d="M690 800 L760 800" class="arrow"/>
+  <path d="M230 842 L230 926 L380 926" class="arrow"/>
+  <path d="M870 872 L870 926 L720 926" class="arrow"/>
+
+  <text x="130" y="790" class="small">否</text>
+  <text x="716" y="790" class="small">是</text>
+</svg>

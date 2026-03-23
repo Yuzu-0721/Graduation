@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+  <defs>
+    <style>
+      .title { font: 700 30px 'Microsoft YaHei', sans-serif; fill: #16324f; }
+      .label { font: 600 22px 'Microsoft YaHei', sans-serif; fill: #16324f; }
+      .text { font: 18px 'Microsoft YaHei', sans-serif; fill: #1f2937; }
+      .box { stroke-width: 3; rx: 18; ry: 18; }
+      .arrow { stroke: #4361ee; stroke-width: 4; fill: none; marker-end: url(#m); }
+    </style>
+    <marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4361ee" />
+    </marker>
+  </defs>
+
+  <rect width="1400" height="820" fill="#f7fbff"/>
+  <text x="700" y="52" text-anchor="middle" class="title">图4-1 系统总体架构图</text>
+
+  <rect x="70" y="130" width="260" height="500" class="box" fill="#dbeafe" stroke="#60a5fa"/>
+  <text x="200" y="180" text-anchor="middle" class="label">前端展示层</text>
+  <text x="110" y="240" class="text">• Vue 页面</text>
+  <text x="110" y="285" class="text">• 文件上传</text>
+  <text x="110" y="330" class="text">• 任务创建 / 重跑</text>
+  <text x="110" y="375" class="text">• 任务历史查询</text>
+  <text x="110" y="420" class="text">• 结构化结果展示</text>
+  <text x="110" y="465" class="text">• 原始输出查看</text>
+  <text x="110" y="510" class="text">• 状态轮询与反馈</text>
+
+  <rect x="390" y="130" width="300" height="500" class="box" fill="#dcfce7" stroke="#34d399"/>
+  <text x="540" y="180" text-anchor="middle" class="label">后端服务层</text>
+  <text x="430" y="240" class="text">• Flask RESTful API</text>
+  <text x="430" y="285" class="text">• 文件保存与任务管理</text>
+  <text x="430" y="330" class="text">• 异步线程调度</text>
+  <text x="430" y="375" class="text">• 检测结果结构化解析</text>
+  <text x="430" y="420" class="text">• AI 复核开关控制</text>
+  <text x="430" y="465" class="text">• 健康检查接口</text>
+
+  <rect x="750" y="130" width="280" height="240" class="box" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="890" y="180" text-anchor="middle" class="label">检测执行层</text>
+  <text x="790" y="240" class="text">• C# 检测引擎</text>
+  <text x="790" y="285" class="text">• OpenXML 文档解析</text>
+  <text x="790" y="330" class="text">• 规则匹配与错误输出</text>
+
+  <rect x="750" y="430" width="280" height="200" class="box" fill="#fee2e2" stroke="#f87171"/>
+  <text x="890" y="480" text-anchor="middle" class="label">智能辅助层</text>
+  <text x="790" y="540" class="text">• DeepSeek 标点复核</text>
+  <text x="790" y="585" class="text">• 误报识别与过滤</text>
+
+  <rect x="1090" y="130" width="240" height="500" class="box" fill="#ede9fe" stroke="#8b5cf6"/>
+  <text x="1210" y="180" text-anchor="middle" class="label">数据存储层</text>
+  <text x="1130" y="240" class="text">• MySQL</text>
+  <text x="1130" y="285" class="text">• 任务状态</text>
+  <text x="1130" y="330" class="text">• 原始输出</text>
+  <text x="1130" y="375" class="text">• 标准错误</text>
+  <text x="1130" y="420" class="text">• 结构化 JSON 结果</text>
+  <text x="1130" y="465" class="text">• 历史任务记录</text>
+
+  <path d="M330 380 L390 380" class="arrow"/>
+  <path d="M690 280 L750 280" class="arrow"/>
+  <path d="M690 500 L750 500" class="arrow"/>
+  <path d="M1030 280 L1090 280" class="arrow"/>
+  <path d="M1030 500 L1090 500" class="arrow"/>
+  <path d="M1090 560 C980 690, 520 720, 330 560" class="arrow"/>
+
+  <text x="710" y="760" text-anchor="middle" class="text">前端负责交互展示，后端负责任务调度与解析，C# 引擎负责规则检测，MySQL 负责结果持久化，DeepSeek 负责复杂标点复核。</text>
+</svg>

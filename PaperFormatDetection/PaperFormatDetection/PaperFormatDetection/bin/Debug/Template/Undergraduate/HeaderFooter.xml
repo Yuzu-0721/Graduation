@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<HeaderFooter>
+  <Header>
+    <headerJustification>居中</headerJustification>
+    <CNheaderFonts>楷体</CNheaderFonts>
+    <headerFontsize>小五</headerFontsize>
+    <headerText>河北师范大学本科生毕业论文（设计）</headerText>
+  </Header>
+  
+   <Footer>
+    <footerJustification>居中</footerJustification>
+    <CNFooterFonts>宋体</CNFooterFonts>
+    <footerFontsize>小五</footerFontsize>
+  </Footer>
+  
+  <indexOfChineseTitleOfDocx>2</indexOfChineseTitleOfDocx>
+  
+</HeaderFooter>

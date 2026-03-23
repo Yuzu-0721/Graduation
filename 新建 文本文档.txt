@@ -1,0 +1,18 @@
+cd E:\Graduation\services\detector-api\DetectorApi
+dotnet run --urls http://127.0.0.1:5205
+
+
+cd E:\Graduation\services\python-backend
+.\.venv\Scripts\activate
+flask --app app.main:create_app run --host 0.0.0.0 --port 8000
+
+cd E:\Graduation\services\vue-frontend
+npm install
+npm run dev
+
+
+http://127.0.0.1:5173
+
+
+
+sk-c6fb324f2459406a84d4069e5c2aae5e
