@@ -1,0 +1,36 @@
+# 创建 .gitignore 并写入常用规则
+cat > .gitignore << EOF
+# IDE
+.vs/
+.vscode/
+**/.vs/
+**/.vscode/
+
+# 编译输出
+**/bin/
+**/obj/
+
+# Python 虚拟环境
+**/.venv/
+__pycache__/
+*.pyc
+
+# Node 模块
+node_modules/
+
+# 临时文件
+*.tmp
+*.log
+*.suo
+*.user
+
+# 论文草稿（如果不想上传）
+Papers/
+Reports/
+*.docx
+*.pdf
+*.zip
+
+# 其他
+.DS_Store
+EOF
