@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <style>
+    .title { font: 700 30px "Microsoft YaHei", sans-serif; fill:#111; }
+    .label { font: 600 22px "Microsoft YaHei", sans-serif; fill:#111; }
+    .text { font: 17px "Microsoft YaHei", sans-serif; fill:#333; }
+    .center { fill:#eaf4ff; stroke:#1f5e8c; stroke-width:3; rx:18; ry:18; }
+    .module { fill:#f9fbfd; stroke:#4a4a4a; stroke-width:2.5; rx:14; ry:14; }
+    .line { stroke:#555; stroke-width:2.5; }
+  </style>
+
+  <text x="600" y="50" text-anchor="middle" class="title">图4-2 系统功能模块划分图</text>
+
+  <rect x="450" y="300" width="300" height="120" class="center"/>
+  <text x="600" y="350" text-anchor="middle" class="label">本科论文格式检测系统</text>
+  <text x="600" y="385" text-anchor="middle" class="text">上传、检测、解析、复核、展示</text>
+
+  <rect x="110" y="120" width="220" height="100" class="module"/>
+  <text x="220" y="165" text-anchor="middle" class="label">论文上传模块</text>
+  <text x="220" y="195" text-anchor="middle" class="text">文件接收与保存</text>
+
+  <rect x="430" y="110" width="220" height="100" class="module"/>
+  <text x="540" y="155" text-anchor="middle" class="label">检测任务模块</text>
+  <text x="540" y="185" text-anchor="middle" class="text">任务创建与状态维护</text>
+
+  <rect x="760" y="120" width="240" height="100" class="module"/>
+  <text x="880" y="165" text-anchor="middle" class="label">结果处理模块</text>
+  <text x="880" y="195" text-anchor="middle" class="text">结构化解析与统计</text>
+
+  <rect x="170" y="520" width="230" height="100" class="module"/>
+  <text x="285" y="565" text-anchor="middle" class="label">历史记录模块</text>
+  <text x="285" y="595" text-anchor="middle" class="text">任务查询与复检支持</text>
+
+  <rect x="760" y="520" width="250" height="100" class="module"/>
+  <text x="885" y="565" text-anchor="middle" class="label">AI辅助复核模块</text>
+  <text x="885" y="595" text-anchor="middle" class="text">标点误报二次判断</text>
+
+  <line x1="330" y1="220" x2="500" y2="300" class="line"/>
+  <line x1="540" y1="210" x2="570" y2="300" class="line"/>
+  <line x1="820" y1="220" x2="690" y2="300" class="line"/>
+  <line x1="350" y1="520" x2="500" y2="420" class="line"/>
+  <line x1="820" y1="520" x2="700" y2="420" class="line"/>
+</svg>

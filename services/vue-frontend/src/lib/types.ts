@@ -1,4 +1,14 @@
-﻿export type TaskStatus = 'queued' | 'running' | 'succeeded' | 'failed'
+export type UserRole = 'student' | 'teacher'
+
+export type TaskStatus = 'queued' | 'running' | 'succeeded' | 'failed'
+
+export type User = {
+  id: number
+  username: string
+  real_name: string
+  role: UserRole
+  created_at: string | null
+}
 
 export type SectionItem = {
   index: number
@@ -10,6 +20,8 @@ export type SectionItem = {
 
 export type Task = {
   id: string
+  user_id: number | null
+  user?: User | null
   file_path: string
   master_type: number
   status: TaskStatus

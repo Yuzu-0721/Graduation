@@ -12,7 +12,7 @@ namespace PaperFormatDetection.Doctor
     {
         public Figure(WordprocessingDocument doc)
         {
-            Console.WriteLine("大连理工大学学位论文图检测");
+            Console.WriteLine("河北师范大学学位论文检测");
             Tools.Util.printError("----------------------------------------------");
             try
             {

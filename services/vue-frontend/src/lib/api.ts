@@ -1,7 +1,19 @@
-﻿import type { Task } from './types'
+import { getToken } from './auth'
+import type { Task, User } from './types'
+
+function authHeaders(extra?: HeadersInit): HeadersInit {
+  const token = getToken()
+  const headers = new Headers(extra)
+  if (token) headers.set('Authorization', `Bearer ${token}`)
+  return headers
+}
 
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(url, init)
+  const merged: RequestInit = {
+    ...init,
+    headers: authHeaders(init?.headers),
+  }
+  const res = await fetch(url, merged)
   const data = await res.json()
   if (!res.ok || data.success === false) {
     throw new Error(data.error || data.message || `Request failed: ${res.status}`)
@@ -9,10 +21,26 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
   return data as T
 }
 
+export async function login(username: string, password: string) {
+  return request<{ success: boolean; token: string; user: User }>('/api/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username, password }),
+  })
+}
+
+export async function getMe() {
+  return request<{ success: boolean; user: User }>('/api/auth/me')
+}
+
 export async function uploadFile(file: File): Promise<string> {
   const form = new FormData()
   form.append('file', file)
-  const res = await fetch('/api/upload', { method: 'POST', body: form })
+  const res = await fetch('/api/upload', {
+    method: 'POST',
+    body: form,
+    headers: authHeaders(),
+  })
   const data = await res.json()
   if (!res.ok || data.success === false) {
     throw new Error(data.error || '上传失败')
@@ -41,5 +69,5 @@ export async function listTasks(limit = 50) {
 }
 
 export async function checkBackend() {
-  return request<{ connected: boolean }>('/health/db')
+  return request<{ connected: boolean }>('/health/db', { headers: {} })
 }

@@ -1,0 +1,86 @@
+表4-1 用户信息表（users）
+字段名	数据类型	长度	约束	说明
+id	INT	11	主键，自增	用户唯一标识
+username	VARCHAR	50	非空，唯一	登录账号
+password_hash	VARCHAR	255	非空	加密后的密码哈希值
+real_name	VARCHAR	50	非空	真实姓名
+role	VARCHAR	20	非空	用户角色，当前为 student 或 teacher
+created_at	DATETIME	-	非空	账户创建时间
+
+表4-2 检测任务表（detection_tasks）
+字段名	数据类型	长度	约束	说明
+id	VARCHAR	36	主键	检测任务唯一标识，采用 UUID
+user_id	INT	11	外键，可空	关联 users.id，历史任务可为空
+file_path	VARCHAR	1024	非空	论文文件绝对路径
+master_type	INT	11	非空	论文类型标识，当前本科模式固定为 1
+status	VARCHAR	32	非空	任务状态，如 queued、running、succeeded、failed
+created_at	DATETIME	-	非空	任务创建时间
+started_at	DATETIME	-	可空	任务开始执行时间
+finished_at	DATETIME	-	可空	任务结束时间
+duration_ms	INT	11	可空	检测耗时，单位为毫秒
+exit_code	INT	11	可空	底层检测程序退出码
+std_err	LONGTEXT	-	可空	检测程序标准错误输出
+std_out	LONGTEXT	-	可空	检测程序标准输出
+structured	JSON / TEXT	-	可空	结构化检测结果
+error_message	LONGTEXT	-	可空	后端异常信息
+
+表4-3 结构化检测结果字段设计
+顶层字段	子字段	数据类型	说明
+summary	section_count	Integer	检测模块总数
+summary	failed_section_count	Integer	存在问题的模块数量
+summary	issue_count	Integer	检测问题总数
+summary	has_issues	Boolean	是否存在问题
+sections	index	Integer	模块序号
+sections	name	String	模块名称，如“摘要检测”“图检测”
+sections	status	String	模块状态，passed 或 failed
+sections	issue_count	Integer	当前模块问题数量
+sections	issues	Array	当前模块问题详情列表
+meta	prelude_lines	Array	检测前导信息，如页码获取结果
+meta	meta_lines	Array	检测过程元信息，如报告生成成功
+meta	unknown_lines	Array	无法归类的附加信息
+ai_assist	punctuation_review	Object	AI 标点复核结果，按配置生成
+
+表4-4 用户登录接口
+接口属性	详细说明
+接口路径	/api/auth/login
+请求方式	POST
+请求类型	application/json
+鉴权要求	否
+请求参数	username：登录账号（必填）；password：登录密码（必填）
+响应格式	JSON
+成功响应示例	{"success": true, "token": "...", "user": {"id": 1, "username": "student", "real_name": "示例学生", "role": "student"}}
+异常响应示例	{"success": false, "error": "invalid username or password"}
+
+表4-5 提交论文检测任务接口
+接口属性	详细说明
+接口路径	/api/tasks
+请求方式	POST
+请求类型	application/json
+鉴权要求	需要携带 Bearer Token
+请求参数	file_path：论文文件路径（必填）；auto_start：是否立即启动检测（选填，默认 true）
+响应格式	JSON
+成功响应示例	{"success": true, "task": {"id": "uuid", "user_id": 2, "status": "queued"}}
+异常响应示例	{"success": false, "error": "file_path is required"}
+
+表4-6 获取检测任务详情接口
+接口属性	详细说明
+接口路径	/api/tasks/{task_id}
+请求方式	GET
+请求类型	URL 路径参数
+鉴权要求	需要携带 Bearer Token，学生仅可查看自己的任务，教师可查看全部任务
+请求参数	task_id：任务 UUID
+响应格式	JSON
+成功响应示例	{"success": true, "task": {"id": "uuid", "status": "succeeded", "structured": {...}}}
+异常响应示例	{"success": false, "error": "task not found"}
+
+表4-7 内部核心文档检测接口（Python -> C# API）
+接口属性	详细说明
+接口路径	/detect
+请求方式	POST
+请求类型	application/json
+鉴权要求	内部服务调用，当前未额外开放给前端
+请求参数	filePath：待检测论文绝对路径；masterType：论文类型标识
+响应格式	JSON
+成功响应示例	{"success": true, "exitCode": 0, "stdOut": "...", "stdErr": "", "durationMs": 29173}
+异常响应示例	HTTP 500 ProblemDetails，detail 中包含错误信息
+

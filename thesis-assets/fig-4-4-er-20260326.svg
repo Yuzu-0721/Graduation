@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560">
+  <style>
+    .title{font:700 26px 'Microsoft YaHei',sans-serif;fill:#1d3557}
+    .entity{font:700 22px 'Microsoft YaHei',sans-serif;fill:#16324f}
+    .attr{font:400 17px 'Microsoft YaHei',sans-serif;fill:#24455f}
+    .rel{font:600 18px 'Microsoft YaHei',sans-serif;fill:#20384a}
+    .line{stroke:#355c7d;stroke-width:2;fill:none}
+  </style>
+  <text x="490" y="40" text-anchor="middle" class="title">数据库 E-R 图</text>
+
+  <rect x="120" y="120" width="250" height="250" fill="#edf6ff" stroke="#5e8cb2" stroke-width="2"/>
+  <text x="245" y="155" text-anchor="middle" class="entity">User</text>
+  <line x1="120" y1="170" x2="370" y2="170" class="line"/>
+  <text x="145" y="205" class="attr">id : INT</text>
+  <text x="145" y="235" class="attr">username : VARCHAR(50)</text>
+  <text x="145" y="265" class="attr">password_hash : VARCHAR(255)</text>
+  <text x="145" y="295" class="attr">real_name : VARCHAR(50)</text>
+  <text x="145" y="325" class="attr">role : VARCHAR(20)</text>
+  <text x="145" y="355" class="attr">created_at : DATETIME</text>
+
+  <rect x="590" y="90" width="290" height="340" fill="#fff4e8" stroke="#b5844e" stroke-width="2"/>
+  <text x="735" y="125" text-anchor="middle" class="entity">DetectionTask</text>
+  <line x1="590" y1="140" x2="880" y2="140" class="line"/>
+  <text x="615" y="175" class="attr">id : VARCHAR(36)</text>
+  <text x="615" y="203" class="attr">user_id : INT</text>
+  <text x="615" y="231" class="attr">file_path : VARCHAR(1024)</text>
+  <text x="615" y="259" class="attr">master_type : INT</text>
+  <text x="615" y="287" class="attr">status : VARCHAR(32)</text>
+  <text x="615" y="315" class="attr">created_at : DATETIME</text>
+  <text x="615" y="343" class="attr">started_at : DATETIME</text>
+  <text x="615" y="371" class="attr">finished_at : DATETIME</text>
+  <text x="615" y="399" class="attr">duration_ms / exit_code</text>
+  <text x="615" y="427" class="attr">std_out / std_err / structured</text>
+
+  <polygon points="470,240 540,190 610,240 540,290" fill="#f8fbff" stroke="#5e8cb2" stroke-width="2"/>
+  <text x="540" y="246" text-anchor="middle" class="rel">创建</text>
+
+  <line x1="370" y1="240" x2="470" y2="240" class="line"/>
+  <line x1="610" y1="240" x2="590" y2="240" class="line"/>
+  <text x="410" y="226" class="rel">1</text>
+  <text x="570" y="226" class="rel">N</text>
+</svg>

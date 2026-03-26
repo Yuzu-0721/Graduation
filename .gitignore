@@ -1,2 +1,14 @@
 # Local secrets
 services/python-backend/.env
+.vs/
+.vscode/
+**/__pycache__/
+*.pyc
+services/detector-api/DetectorApi/bin/
+services/detector-api/DetectorApi/obj/
+tmp_*.zip
+tmp_system_design_ref/
+tmp_thesis_current/
+tmp_thesis_reference/
+~$*
+Papers/~$*

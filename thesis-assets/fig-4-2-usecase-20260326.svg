@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="700" viewBox="0 0 980 700">
+  <style>
+    .title{font:700 26px 'Microsoft YaHei',sans-serif;fill:#1d3557}
+    .actor{font:600 20px 'Microsoft YaHei',sans-serif;fill:#16324f}
+    .use{font:500 18px 'Microsoft YaHei',sans-serif;fill:#23384d}
+    .line{stroke:#355c7d;stroke-width:2;fill:none}
+  </style>
+  <text x="490" y="42" text-anchor="middle" class="title">论文格式检测系统功能用例图</text>
+  <rect x="220" y="90" width="540" height="560" fill="#f8fbff" stroke="#8fb3d1" stroke-width="2"/>
+  <text x="490" y="125" text-anchor="middle" class="actor">论文格式规范性自动检测系统</text>
+
+  <g transform="translate(80,190)">
+    <circle cx="0" cy="-22" r="18" stroke="#355c7d" stroke-width="2" fill="none"/>
+    <line x1="0" y1="-4" x2="0" y2="44" class="line"/>
+    <line x1="-28" y1="14" x2="28" y2="14" class="line"/>
+    <line x1="0" y1="44" x2="-24" y2="82" class="line"/>
+    <line x1="0" y1="44" x2="24" y2="82" class="line"/>
+    <text x="0" y="112" text-anchor="middle" class="actor">学生</text>
+  </g>
+
+  <g transform="translate(900,240)">
+    <circle cx="0" cy="-22" r="18" stroke="#355c7d" stroke-width="2" fill="none"/>
+    <line x1="0" y1="-4" x2="0" y2="44" class="line"/>
+    <line x1="-28" y1="14" x2="28" y2="14" class="line"/>
+    <line x1="0" y1="44" x2="-24" y2="82" class="line"/>
+    <line x1="0" y1="44" x2="24" y2="82" class="line"/>
+    <text x="0" y="112" text-anchor="middle" class="actor">教师</text>
+  </g>
+
+  <ellipse cx="490" cy="180" rx="120" ry="34" fill="#ffffff" stroke="#4e79a7" stroke-width="2"/>
+  <text x="490" y="186" text-anchor="middle" class="use">登录进入系统</text>
+  <ellipse cx="490" cy="265" rx="140" ry="34" fill="#ffffff" stroke="#4e79a7" stroke-width="2"/>
+  <text x="490" y="271" text-anchor="middle" class="use">上传论文并创建检测任务</text>
+  <ellipse cx="490" cy="350" rx="125" ry="34" fill="#ffffff" stroke="#4e79a7" stroke-width="2"/>
+  <text x="490" y="356" text-anchor="middle" class="use">查看检测结果详情</text>
+  <ellipse cx="490" cy="435" rx="110" ry="34" fill="#ffffff" stroke="#4e79a7" stroke-width="2"/>
+  <text x="490" y="441" text-anchor="middle" class="use">重跑检测任务</text>
+  <ellipse cx="490" cy="520" rx="120" ry="34" fill="#ffffff" stroke="#4e79a7" stroke-width="2"/>
+  <text x="490" y="526" text-anchor="middle" class="use">查看历史任务记录</text>
+  <ellipse cx="490" cy="595" rx="120" ry="34" fill="#ffffff" stroke="#4e79a7" stroke-width="2"/>
+  <text x="490" y="601" text-anchor="middle" class="use">筛选并查看全量任务</text>
+
+  <line x1="108" y1="205" x2="370" y2="180" class="line"/>
+  <line x1="108" y1="225" x2="350" y2="265" class="line"/>
+  <line x1="108" y1="250" x2="365" y2="350" class="line"/>
+  <line x1="108" y1="270" x2="380" y2="435" class="line"/>
+  <line x1="108" y1="290" x2="370" y2="520" class="line"/>
+
+  <line x1="872" y1="255" x2="610" y2="180" class="line"/>
+  <line x1="872" y1="280" x2="615" y2="350" class="line"/>
+  <line x1="872" y1="305" x2="620" y2="520" class="line"/>
+  <line x1="872" y1="330" x2="610" y2="595" class="line"/>
+</svg>
+

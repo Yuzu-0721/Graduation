@@ -15,8 +15,8 @@ namespace PaperFormatDetection.Doctor
         public CopyrightAndOriginstmt(WordprocessingDocument doc)
         {
             Init(@"./Template/Doctor/CopyrightAndOringinstmt.xml");
-            detectCopyright(Util.sectionLoction(doc, "大连理工大学学位论文版权使用授权书", 2), doc);
-            detectOriginstmt(Util.sectionLoction(doc, "大连理工大学学位论文独创性声明", 2), doc);
+            detectCopyright(Util.sectionLoction(doc, "河北师范大学学位论文版权使用授权书", 2), doc);
+            detectOriginstmt(Util.sectionLoction(doc, "河北师范大学学位论文独创性声明", 2), doc);
         }
     }
 }

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <style>
+    .title { font: 700 30px "Microsoft YaHei", sans-serif; fill:#111; }
+    .label { font: 600 22px "Microsoft YaHei", sans-serif; fill:#111; }
+    .text { font: 18px "Microsoft YaHei", sans-serif; fill:#333; }
+    .box { fill:#f8fbff; stroke:#1f5e8c; stroke-width:3; rx:16; ry:16; }
+    .arrow { stroke:#444; stroke-width:3; fill:none; marker-end:url(#arrow); }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#444"/>
+    </marker>
+  </defs>
+
+  <text x="600" y="52" text-anchor="middle" class="title">图4-1 系统总体架构图</text>
+
+  <rect x="70" y="120" width="220" height="120" class="box"/>
+  <text x="180" y="165" text-anchor="middle" class="label">前端展示层</text>
+  <text x="180" y="200" text-anchor="middle" class="text">Vue 3 + Vite</text>
+  <text x="180" y="228" text-anchor="middle" class="text">上传、任务列表、结果展示</text>
+
+  <rect x="350" y="120" width="230" height="120" class="box"/>
+  <text x="465" y="165" text-anchor="middle" class="label">后端服务层</text>
+  <text x="465" y="200" text-anchor="middle" class="text">Flask</text>
+  <text x="465" y="228" text-anchor="middle" class="text">接口处理、任务调度、结果解析</text>
+
+  <rect x="650" y="120" width="230" height="120" class="box"/>
+  <text x="765" y="165" text-anchor="middle" class="label">检测服务层</text>
+  <text x="765" y="200" text-anchor="middle" class="text">detector-api</text>
+  <text x="765" y="228" text-anchor="middle" class="text">封装底层检测程序</text>
+
+  <rect x="930" y="120" width="200" height="120" class="box"/>
+  <text x="1030" y="165" text-anchor="middle" class="label">检测引擎层</text>
+  <text x="1030" y="200" text-anchor="middle" class="text">C# + OpenXML</text>
+  <text x="1030" y="228" text-anchor="middle" class="text">本科论文规则检测</text>
+
+  <rect x="280" y="370" width="260" height="120" class="box"/>
+  <text x="410" y="415" text-anchor="middle" class="label">数据存储层</text>
+  <text x="410" y="450" text-anchor="middle" class="text">MySQL</text>
+  <text x="410" y="478" text-anchor="middle" class="text">任务状态、原始输出、结构化结果</text>
+
+  <rect x="650" y="370" width="260" height="120" class="box"/>
+  <text x="780" y="415" text-anchor="middle" class="label">智能复核层</text>
+  <text x="780" y="450" text-anchor="middle" class="text">DeepSeek API</text>
+  <text x="780" y="478" text-anchor="middle" class="text">高歧义标点辅助复核</text>
+
+  <path d="M290 180 L350 180" class="arrow"/>
+  <path d="M580 180 L650 180" class="arrow"/>
+  <path d="M880 180 L930 180" class="arrow"/>
+  <path d="M465 240 L465 370" class="arrow"/>
+  <path d="M765 240 L765 370" class="arrow"/>
+  <path d="M540 430 L650 430" class="arrow"/>
+</svg>

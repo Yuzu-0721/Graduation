@@ -12,7 +12,7 @@ namespace PaperFormatDetection.Undergraduate
     {
         public Figure(WordprocessingDocument doc)
         {
-            Tools.Util.printError("大连理工大学学位论文图检测");
+            Tools.Util.printError("河北师范大学学位论文检测");
             Tools.Util.printError("----------------------------------------------");
             try
             {

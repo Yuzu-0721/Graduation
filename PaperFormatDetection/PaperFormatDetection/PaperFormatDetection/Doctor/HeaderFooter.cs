@@ -72,7 +72,7 @@ namespace PaperFormatDetection.Doctor
 
                 this.evenHeaderText = getChineseTitleOfDocx(paras, indexOfChineseTitleOfDocx);
 
-                this.oddHeaderText = "大连理工大学博士学位论文";
+                this.oddHeaderText = "河北师范大学博士学位论文";
 
                 Console.WriteLine(this.evenHeaderText);
             }

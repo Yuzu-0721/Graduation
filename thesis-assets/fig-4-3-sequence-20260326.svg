@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <style>
+    .title{font:700 26px 'Microsoft YaHei',sans-serif;fill:#1d3557}
+    .head{font:600 18px 'Microsoft YaHei',sans-serif;fill:#17324d}
+    .txt{font:400 15px 'Microsoft YaHei',sans-serif;fill:#24455f}
+    .lifeline{stroke:#8aa8c2;stroke-width:2;stroke-dasharray:8 8}
+    .arrow{stroke:#2d5f8b;stroke-width:2.2;fill:none;marker-end:url(#m)}
+    .return{stroke:#6c8aa4;stroke-width:1.8;fill:none;stroke-dasharray:6 6;marker-end:url(#m2)}
+    .act{fill:#dceefc;stroke:#47739b;stroke-width:1.5}
+  </style>
+  <defs>
+    <marker id="m" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2d5f8b"/></marker>
+    <marker id="m2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6c8aa4"/></marker>
+  </defs>
+  <text x="600" y="42" text-anchor="middle" class="title">核心检测业务时序图</text>
+
+  <g>
+    <rect x="70" y="80" width="120" height="42" rx="10" fill="#f4f8fc" stroke="#7ba0bf"/><text x="130" y="107" text-anchor="middle" class="head">学生端</text>
+    <rect x="260" y="80" width="140" height="42" rx="10" fill="#f4f8fc" stroke="#7ba0bf"/><text x="330" y="107" text-anchor="middle" class="head">Vue前端</text>
+    <rect x="470" y="80" width="150" height="42" rx="10" fill="#f4f8fc" stroke="#7ba0bf"/><text x="545" y="107" text-anchor="middle" class="head">Flask后端</text>
+    <rect x="695" y="80" width="150" height="42" rx="10" fill="#f4f8fc" stroke="#7ba0bf"/><text x="770" y="107" text-anchor="middle" class="head">任务线程</text>
+    <rect x="910" y="80" width="150" height="42" rx="10" fill="#f4f8fc" stroke="#7ba0bf"/><text x="985" y="107" text-anchor="middle" class="head">detector-api</text>
+    <rect x="1080" y="80" width="90" height="42" rx="10" fill="#f4f8fc" stroke="#7ba0bf"/><text x="1125" y="107" text-anchor="middle" class="head">C#检测</text>
+
+    <line x1="130" y1="122" x2="130" y2="700" class="lifeline"/>
+    <line x1="330" y1="122" x2="330" y2="700" class="lifeline"/>
+    <line x1="545" y1="122" x2="545" y2="700" class="lifeline"/>
+    <line x1="770" y1="122" x2="770" y2="700" class="lifeline"/>
+    <line x1="985" y1="122" x2="985" y2="700" class="lifeline"/>
+    <line x1="1125" y1="122" x2="1125" y2="700" class="lifeline"/>
+  </g>
+
+  <line x1="130" y1="170" x2="330" y2="170" class="arrow"/><text x="228" y="160" class="txt">登录 / 上传论文</text>
+  <line x1="330" y1="215" x2="545" y2="215" class="arrow"/><text x="410" y="205" class="txt">POST /api/tasks</text>
+  <rect x="532" y="180" width="26" height="105" class="act"/>
+  <line x1="545" y1="255" x2="770" y2="255" class="arrow"/><text x="640" y="245" class="txt">启动后台检测线程</text>
+  <rect x="757" y="235" width="26" height="265" class="act"/>
+  <line x1="545" y1="285" x2="330" y2="285" class="return"/><text x="410" y="275" class="txt">返回 task_id / queued</text>
+
+  <line x1="770" y1="330" x2="985" y2="330" class="arrow"/><text x="850" y="320" class="txt">POST /detect</text>
+  <rect x="972" y="310" width="26" height="160" class="act"/>
+  <line x1="985" y1="370" x2="1125" y2="370" class="arrow"/><text x="1038" y="360" class="txt">启动检测程序</text>
+  <rect x="1112" y="350" width="26" height="90" class="act"/>
+  <line x1="1125" y1="430" x2="985" y2="430" class="return"/><text x="1024" y="420" class="txt">stdOut / stdErr / exitCode</text>
+  <line x1="985" y1="470" x2="770" y2="470" class="return"/><text x="845" y="460" class="txt">原始检测结果</text>
+
+  <line x1="770" y1="515" x2="545" y2="515" class="arrow"/><text x="620" y="505" class="txt">解析 structured / AI复核 / 更新数据库</text>
+  <rect x="532" y="495" width="26" height="105" class="act"/>
+
+  <line x1="330" y1="560" x2="545" y2="560" class="arrow"/><text x="405" y="550" class="txt">GET /api/tasks/{id}</text>
+  <line x1="545" y1="595" x2="330" y2="595" class="return"/><text x="400" y="585" class="txt">返回状态与 structured</text>
+  <line x1="330" y1="640" x2="130" y2="640" class="return"/><text x="205" y="630" class="txt">展示检测报告</text>
+</svg>
+

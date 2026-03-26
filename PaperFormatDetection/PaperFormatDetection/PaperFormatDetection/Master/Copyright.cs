@@ -19,8 +19,8 @@ namespace PaperFormatDetection.Master
             try
             {
                 Init(Util.environmentDir + "/Template/Master/CopyrightAndOringinstmt.xml");
-                detectCopyright(Util.sectionLoction(doc, "大连理工大学学位论文版权使用授权书", 1), doc);
-                //detectOriginstmt(Util.sectionLoction(doc, "大连理工大学学位论文独创性声明", 1), doc);
+                detectCopyright(Util.sectionLoction(doc, "河北师范大学学位论文版权使用授权书", 1), doc);
+                //detectOriginstmt(Util.sectionLoction(doc, "河北师范大学学位论文独创性声明", 1), doc);
             }
             catch (Exception ex)
             {

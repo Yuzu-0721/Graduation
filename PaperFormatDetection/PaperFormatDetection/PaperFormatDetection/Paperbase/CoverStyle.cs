@@ -54,8 +54,8 @@ namespace PaperFormatDetection.Paperbase
                     if (Util.getFullText(list[i]).Trim().Length != 0) break;
                 }
                 string CovHeadline = Util.getFullText(list[i]).Replace(" ", "");
-                if (CovHeadline != "大连理工大学本科毕业设计（论文）")
-                    Util.printError("论文封面大标题有误，应为“大连理工大学本科毕业设计（论文）”");
+                if (CovHeadline != "河北师范大学本科生毕业论文（设计）")
+                    Util.printError("论文封面大标题有误，应为“河北师范大学本科生毕业论文（设计）”");
                 if (!(Util.getFullText(list[i]).Trim().Length - 16 == int.Parse(coverstyleHeadline[1]) || Util.getFullText(list[i]).Trim().Length - 10 == int.Parse(coverstyleHeadline[1]) + 4)) Util.printError("封面大标题中间不应多余包含空格且不应该缺少字符");
                 if (!Util.correctJustification(list[i], doc, coverstyleHeadline[2])) Util.printError("封面大标题对齐方式错误，应为" + coverstyleHeadline[2]);
                 if (!Util.correctSpacingBetweenLines_line(list[i], doc, coverstyleHeadline[6])) Util.printError("封面大标题行间距错误，应为" + Util.DSmap[coverstyleHeadline[3]]);

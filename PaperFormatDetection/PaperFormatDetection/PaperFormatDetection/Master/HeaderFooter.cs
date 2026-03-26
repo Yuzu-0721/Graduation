@@ -88,11 +88,11 @@ namespace PaperFormatDetection.Master
                 this.evenHeaderText = Util.getPaperName(docx);
                 if(masterType.Equals("学术型硕士"))
                 {
-                    this.oddHeaderText ="大连理工大学硕士学位论文";
+                    this.oddHeaderText ="河北师范大学硕士学位论文";
                 }
                 else if(masterType.Equals("专业学位硕士"))
                 {
-                    this.oddHeaderText = "大连理工大学专业学位硕士学位论文";
+                    this.oddHeaderText = "河北师范大学专业学位硕士学位论文";
                 }
 
             }

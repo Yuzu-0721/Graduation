@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <style>
+    .title{font:700 28px 'Microsoft YaHei',sans-serif;fill:#1d3557}
+    .label{font:600 22px 'Microsoft YaHei',sans-serif;fill:#16324f}
+    .text{font:400 18px 'Microsoft YaHei',sans-serif;fill:#24455f}
+    .small{font:400 16px 'Microsoft YaHei',sans-serif;fill:#38566f}
+    .box{rx:18;ry:18;stroke:#3a6ea5;stroke-width:2.2}
+    .arrow{stroke:#2b5d8a;stroke-width:2.8;fill:none;marker-end:url(#m)}
+  </style>
+  <defs>
+    <marker id="m" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2b5d8a"/>
+    </marker>
+  </defs>
+  <text x="600" y="50" text-anchor="middle" class="title">论文格式检测系统总体架构图</text>
+
+  <rect x="70" y="110" width="1060" height="560" fill="#f7fbff" stroke="#9bb9d3" stroke-width="2" rx="24"/>
+
+  <rect class="box" x="120" y="180" width="200" height="140" fill="#dceefc"/>
+  <text x="220" y="220" text-anchor="middle" class="label">前端交互层</text>
+  <text x="220" y="255" text-anchor="middle" class="text">Vue 3 + TypeScript</text>
+  <text x="220" y="285" text-anchor="middle" class="small">登录、上传、任务列表</text>
+  <text x="220" y="310" text-anchor="middle" class="small">结果展示、教师筛选</text>
+
+  <rect class="box" x="380" y="150" width="230" height="200" fill="#e7f6ea"/>
+  <text x="495" y="190" text-anchor="middle" class="label">业务服务层</text>
+  <text x="495" y="225" text-anchor="middle" class="text">Python Flask</text>
+  <text x="495" y="255" text-anchor="middle" class="small">登录认证 / Token 校验</text>
+  <text x="495" y="280" text-anchor="middle" class="small">文件保存 / 任务创建</text>
+  <text x="495" y="305" text-anchor="middle" class="small">结构化解析 / AI复核</text>
+  <text x="495" y="330" text-anchor="middle" class="small">RESTful API</text>
+
+  <rect class="box" x="680" y="150" width="220" height="200" fill="#fff1dd"/>
+  <text x="790" y="190" text-anchor="middle" class="label">核心检测层</text>
+  <text x="790" y="225" text-anchor="middle" class="text">detector-api</text>
+  <text x="790" y="255" text-anchor="middle" class="small">.NET 8 / C#</text>
+  <text x="790" y="280" text-anchor="middle" class="small">/detect 接口</text>
+  <text x="790" y="305" text-anchor="middle" class="small">进程调用检测程序</text>
+
+  <rect class="box" x="950" y="150" width="130" height="200" fill="#fde7eb"/>
+  <text x="1015" y="190" text-anchor="middle" class="label">检测程序</text>
+  <text x="1015" y="225" text-anchor="middle" class="text">OpenXML</text>
+  <text x="1015" y="255" text-anchor="middle" class="small">摘要</text>
+  <text x="1015" y="280" text-anchor="middle" class="small">正文</text>
+  <text x="1015" y="305" text-anchor="middle" class="small">图表/参考文献</text>
+
+  <rect class="box" x="330" y="430" width="250" height="140" fill="#eef3ff"/>
+  <text x="455" y="470" text-anchor="middle" class="label">数据持久层</text>
+  <text x="455" y="505" text-anchor="middle" class="text">MySQL + SQLAlchemy</text>
+  <text x="455" y="535" text-anchor="middle" class="small">users</text>
+  <text x="455" y="560" text-anchor="middle" class="small">detection_tasks</text>
+
+  <rect class="box" x="650" y="430" width="250" height="140" fill="#f3edff"/>
+  <text x="775" y="470" text-anchor="middle" class="label">AI辅助复核层</text>
+  <text x="775" y="505" text-anchor="middle" class="text">DeepSeek Reviewer</text>
+  <text x="775" y="535" text-anchor="middle" class="small">标点误报识别</text>
+  <text x="775" y="560" text-anchor="middle" class="small">结果过滤与补充</text>
+
+  <line class="arrow" x1="320" y1="250" x2="380" y2="250"/>
+  <line class="arrow" x1="610" y1="250" x2="680" y2="250"/>
+  <line class="arrow" x1="900" y1="250" x2="950" y2="250"/>
+  <line class="arrow" x1="495" y1="350" x2="455" y2="430"/>
+  <line class="arrow" x1="610" y1="290" x2="650" y2="430"/>
+  <line class="arrow" x1="900" y1="290" x2="900" y2="430"/>
+  <line class="arrow" x1="650" y1="500" x2="580" y2="500"/>
+</svg>
+

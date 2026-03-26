@@ -1,0 +1,78 @@
+第4章 系统设计表格（Word直贴版）
+
+使用方法：
+1. 从某张表的表头开始复制，到该表最后一行结束。
+2. 粘贴到 Word。
+3. 选中这些文字。
+4. 点击“插入”->“表格”->“将文字转换成表格”。
+5. 分隔符选择“制表符”。
+6. 点击确定即可生成表格。
+
+表4-1 检测任务表（detection_tasks）
+字段名（Field）	数据类型（Type）	长度（Length）	约束（Constraints）	说明（Description）
+id	VARCHAR	36	主键，非空	检测任务唯一标识，采用 UUID
+file_path	VARCHAR	1024	非空	论文文件的绝对路径
+master_type	INT	11	非空，默认值 1	论文类型标识，当前本科模式固定为 1
+status	VARCHAR	32	非空，默认值 queued	任务状态，如 queued、running、succeeded、failed
+created_at	DATETIME	-	非空	任务创建时间
+started_at	DATETIME	-	可空	任务开始执行时间
+finished_at	DATETIME	-	可空	任务完成时间
+duration_ms	INT	11	可空	检测耗时，单位为毫秒
+exit_code	INT	11	可空	底层检测程序退出码
+std_err	LONGTEXT	-	可空	原始标准错误输出
+std_out	LONGTEXT	-	可空	原始标准输出
+structured	JSON / TEXT	-	可空	结构化检测结果
+error_message	LONGTEXT	-	可空	后端异常信息
+
+表4-2 结构化检测结果字段表（structured）
+字段名（Field）	数据类型（Type）	长度（Length）	约束（Constraints）	说明（Description）
+summary	JSON Object	-	可空	保存检测汇总信息
+sections	JSON Array	-	可空	保存各检测模块的问题详情
+meta	JSON Object	-	可空	保存页码提取和过程提示信息
+summary.section_count	INT	11	可空	检测模块总数
+summary.failed_section_count	INT	11	可空	失败模块数量
+summary.issue_count	INT	11	可空	问题总数
+summary.has_issues	BOOLEAN	1	可空	是否存在问题
+
+表4-3 AI复核结果字段表（ai_assist.punctuation_review）
+字段名（Field）	数据类型（Type）	长度（Length）	约束（Constraints）	说明（Description）
+model	VARCHAR	100	可空	调用的大模型名称
+apply_result	BOOLEAN	1	可空	是否将 AI 结果直接应用到最终输出
+enabled	BOOLEAN	1	可空	是否启用 AI 复核
+called	BOOLEAN	1	可空	本次检测是否实际调用了 AI
+reviewed_issue_count	INT	11	可空	参与 AI 复核的问题数量
+reason	VARCHAR	255	可空	未调用或失败时的原因说明
+result	JSON / TEXT	-	可空	AI 返回的决策结果
+
+表4-4 上传论文文件接口
+接口属性	详细说明
+接口路径	/api/upload
+请求方式	POST
+请求类型	multipart/form-data
+鉴权要求	当前版本无 JWT 鉴权要求
+请求参数	file：上传的论文 Word 文档（必填）
+响应格式	JSON
+成功响应示例	{ "success": true, "file_path": "E:\\Graduation\\Papers\\test.docx" }
+异常响应示例	{ "success": false, "error": "file is required" }
+
+表4-5 获取检测任务详情接口
+接口属性	详细说明
+接口路径	/api/tasks/{task_id}
+请求方式	GET
+请求类型	无附加 Body，参数通过路径传递
+鉴权要求	当前版本无 JWT 鉴权要求
+请求参数	task_id：检测任务 UUID
+响应格式	JSON
+成功响应示例	{ "success": true, "task": { "id": "...", "status": "succeeded", "structured": { ... } } }
+异常响应示例	{ "success": false, "error": "task not found" }
+
+表4-6 内部核心文档检测接口（Python -> detector-api）
+接口属性	详细说明
+接口路径	http://127.0.0.1:5205/detect（默认，可通过环境变量配置）
+请求方式	POST
+请求类型	application/json
+鉴权要求	内部服务调用，当前版本无单独鉴权实现
+请求参数	{ "filePath": "E:\\Graduation\\Papers\\test.docx", "masterType": 1 }
+响应格式	JSON
+成功响应示例	{ "success": true, "exitCode": 0, "stdOut": "...", "stdErr": "", "durationMs": 46311 }
+异常响应示例	{ "success": false, "error_message": "Detection request failed" }
